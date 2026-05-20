@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────
+# D&D Engine — .gitignore
+# ─────────────────────────────────────────────
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Conda / venv
+.env
+.venv
+env/
+venv/
+
+# ─── Game data (local only) ───────────────────
+
+# ChromaDB vector store — large binary, regenerated via ingest_rules.py
+data/chroma_db/
+
+# Saved sessions — player-specific, not source
+data/sessions/
+
+# Debug output
+data/last_worldgen_raw.txt
+
+# ─── Model files ─────────────────────────────
+# Never commit model weights
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+models/
+
+# ─── Secrets ─────────────────────────────────
+.env
+*.env
+secrets.yaml
+config/secrets.yaml
+
+# ─── OS noise ────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Editor ──────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Logs ────────────────────────────────────
+*.log
+logs/

@@ -1,0 +1,45 @@
+# config/settings.yaml
+
+ollama:
+  base_url: "http://localhost:11434"
+
+models:
+  dm_orchestrator: "qwen3:4b"
+  fast_agent:      "qwen3:4b"
+  embedder:        "nomic-embed-text"
+  cpu_extractor:   "smollm2:135m"
+
+ollama_options:
+  dm_orchestrator:
+    num_gpu:    99
+    num_ctx:    2048
+    num_thread: 4
+
+  fast_agent:
+    num_gpu:    99
+    num_ctx:    2048
+    num_thread: 4
+
+  embedder:
+    num_gpu:    99
+    num_thread: 2
+
+rag:
+  chroma_path: "./data/chroma_db"
+  top_k: 4
+
+collections:
+  story_state:     "story_state"
+  world_lore:      "world_lore"
+  archetypes:      "archetypes"
+  npcs:            "npc_profiles"
+  interaction_log: "interaction_log"
+  rules:           "dnd_rules"
+
+context:
+  recent_turns:    5
+  summarize_every: 10
+  max_rag_tokens:  1200
+
+tags:
+  file: "./data/tags/vocabulary.yaml"

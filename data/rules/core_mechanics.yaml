@@ -1,0 +1,131 @@
+# data/rules/core_mechanics.yaml
+# ─────────────────────────────────────────────
+# D&D 5e Core Rules — ingested into RAG at startup
+# The DM model reads these when mechanics are triggered
+# ─────────────────────────────────────────────
+
+rules:
+
+  - section: "Ability Checks"
+    content: |
+      An ability check is d20 + ability modifier vs a Difficulty Class (DC).
+      DCs: Very Easy 5 | Easy 10 | Medium 15 | Hard 20 | Very Hard 25 | Nearly Impossible 30.
+      Natural 1 is NOT an automatic failure on ability checks (only on attack rolls and saving throws).
+      Advantage: use the higher of two d20 rolls. Disadvantage: use the lower.
+      Passive check = 10 + modifiers (no roll needed for routine tasks).
+
+  - section: "Saving Throws"
+    content: |
+      Saving throws are d20 + ability modifier + proficiency (if proficient) vs DC.
+      Natural 1 = automatic failure. Natural 20 = automatic success.
+      Common saves: STR (being pushed), DEX (explosions/traps), CON (poison/disease),
+      INT (illusions), WIS (charm/fear), CHA (possession).
+
+  - section: "Attack Rolls"
+    content: |
+      Attack roll = d20 + ability modifier + proficiency bonus vs target AC.
+      Natural 20 = critical hit (double all damage dice).
+      Natural 1 = critical miss (automatic failure, no damage).
+      Melee attacks use STR modifier (or DEX for finesse weapons).
+      Ranged attacks use DEX modifier.
+      Spell attacks use spellcasting modifier (INT/WIS/CHA depending on class).
+
+  - section: "Damage Rolls"
+    content: |
+      On a hit: roll weapon/spell damage dice + ability modifier.
+      Critical hit: roll ALL damage dice twice, then add modifiers once.
+      Damage types: slashing, piercing, bludgeoning, fire, cold, lightning,
+      thunder, acid, poison, necrotic, radiant, psychic, force.
+      Resistance = half damage. Vulnerability = double damage. Immunity = no damage.
+
+  - section: "Death Saving Throws"
+    content: |
+      When HP reaches 0: fall unconscious, start making death saving throws each turn.
+      Roll d20 (no modifiers): 10+ = success, 9 or less = failure.
+      3 successes = stable (unconscious but not dying).
+      3 failures = dead.
+      Natural 1 = 2 failures. Natural 20 = regain 1 HP immediately.
+      Any healing at 0 HP stabilizes and grants HP equal to healing done (min 1).
+
+  - section: "Initiative and Combat Order"
+    content: |
+      Combat start: all participants roll d20 + DEX modifier = initiative score.
+      Highest initiative acts first, then descending order.
+      Ties: higher DEX modifier wins; still tied = simultaneous or coin flip.
+      Surprise: surprised creatures cannot act on the first round of combat.
+      On your turn: Move (up to speed in feet), Action, Bonus Action (if available).
+      Reaction: once per round, triggered by specific events (opportunity attack, Shield spell, etc).
+
+  - section: "Actions in Combat"
+    content: |
+      Attack: make one melee or ranged attack (extra attacks with Extra Attack feature).
+      Cast a Spell: cast any spell with casting time of 1 action.
+      Dash: double movement speed this turn.
+      Disengage: movement doesn't provoke opportunity attacks this turn.
+      Dodge: attackers have disadvantage against you; you have advantage on DEX saves.
+      Help: give ally advantage on next ability check or attack roll.
+      Hide: make Stealth check to become hidden (requires obscurement).
+      Ready: hold action to trigger on a specific condition before next turn.
+      Use Object: interact with an item (second interaction; first is free).
+
+  - section: "Skill Checks Reference"
+    content: |
+      STR: Athletics (climb, jump, swim, grapple)
+      DEX: Acrobatics (balance, tumble), Sleight of Hand (pickpocket, conceal), Stealth (hide, sneak)
+      INT: Arcana (magic, spells), History (lore, events), Investigation (search, deduce),
+           Nature (terrain, plants, animals), Religion (gods, undead, rituals)
+      WIS: Animal Handling, Insight (read motives), Medicine (stabilize, diagnose),
+           Perception (notice, spot), Survival (track, forage, navigate)
+      CHA: Deception (lie, disguise), Intimidation (threaten, coerce),
+           Performance (entertain), Persuasion (negotiate, influence)
+
+  - section: "Conditions"
+    content: |
+      Blinded: auto-fail sight checks, attack rolls have disadvantage, attacks against have advantage.
+      Charmed: cannot attack charmer, charmer has advantage on social checks against target.
+      Exhaustion: levels 1-6. Level 1=disadvantage on checks, 3=halved speed, 5=max HP halved, 6=death.
+      Frightened: disadvantage on checks/attacks while source is in sight, cannot move closer.
+      Grappled: speed becomes 0. Ends if grappler is incapacitated or moved out of reach.
+      Incapacitated: cannot take actions or reactions.
+      Invisible: attacks have advantage, attacks against have disadvantage.
+      Paralyzed: incapacitated, auto-fail STR/DEX saves, attacks within 5ft are critical hits.
+      Petrified: incapacitated, weight x10, resistance to all damage, immune to poison/disease.
+      Poisoned: disadvantage on attack rolls and ability checks.
+      Prone: disadvantage on attacks; melee attacks within 5ft have advantage, ranged attacks have disadvantage.
+      Restrained: speed 0, attacks have disadvantage, attacks against have advantage, DEX saves disadvantage.
+      Stunned: incapacitated, auto-fail STR/DEX saves, attacks against have advantage.
+      Unconscious: incapacitated, drop held items, fall prone, auto-fail STR/DEX saves, attacks within 5ft crit.
+
+  - section: "Resting"
+    content: |
+      Short rest: 1 hour. Spend Hit Dice (d[class hit die] + CON modifier) to regain HP.
+      Long rest: 8 hours. Regain all HP, regain half max Hit Dice (min 1), reset spell slots.
+      Cannot benefit from more than one long rest per 24 hours.
+      Interrupted long rest (1+ hour of activity): must restart to count.
+
+  - section: "Spellcasting Basics"
+    content: |
+      Spell slots: expended to cast spells of that level or lower.
+      Cantrips: no spell slot needed, castable unlimited times.
+      Concentration: some spells require concentration — only one at a time.
+      Losing concentration: taking damage requires CON save DC = max(10, half damage taken).
+      Spell attack = d20 + spellcasting modifier + proficiency vs target AC.
+      Spell save DC = 8 + spellcasting modifier + proficiency bonus.
+      Upcasting: some spells gain power when cast using a higher level slot.
+
+  - section: "Exploration and Travel"
+    content: |
+      Travel pace: Slow (2 mph, stealthy), Normal (3 mph), Fast (4 mph, -5 passive Perception).
+      Navigation: Survival check to avoid getting lost in wilderness (DC by terrain).
+      Foraging: Survival check DC 15 to find food/water for one person per success point above DC.
+      Tracking: Survival check to follow tracks (DC by age and conditions of tracks).
+      Random encounters: typically checked every 4 hours of travel or 1 hour in dangerous areas.
+
+  - section: "Social Interactions"
+    content: |
+      NPC attitude: Hostile, Indifferent, Friendly. Attitude affects DC of social checks.
+      Persuasion: change attitude through reason and good faith (CHA + Persuasion).
+      Deception: mislead through falsehood (CHA + Deception vs WIS + Insight).
+      Intimidation: coerce through threat (CHA + Intimidation, sometimes STR).
+      Insight: detect deception or read true intentions (WIS + Insight vs CHA + Deception).
+      Roleplaying well can grant advantage or auto-success at DM discretion.
